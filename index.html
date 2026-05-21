@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chanan Artamma | Frontend & AI Developer</title>
+    <meta name="description" content="Modern Portfolio of Chanan Artamma, Frontend & AI Developer">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="glow-pointer"></div>
+    <div class="bg-glow bg-glow-cyan"></div>
+    <div class="bg-glow bg-glow-purple"></div>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">C<span>.</span></a>
+            <div class="nav-links">
+                <a href="#about" class="nav-link">About</a>
+                <a href="#tech" class="nav-link">Stack</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#contact" class="nav-btn">Let's Talk</a>
+            </div>
+            <button class="mobile-menu-btn" aria-label="Toggle menu">
+                <i class="ri-menu-line"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay">
+        <div class="mobile-menu-content">
+            <a href="#about" class="mobile-nav-link">About</a>
+            <a href="#tech" class="mobile-nav-link">Stack</a>
+            <a href="#projects" class="mobile-nav-link">Projects</a>
+            <a href="#contact" class="mobile-nav-link">Contact</a>
+            <button class="close-menu-btn"><i class="ri-close-line"></i></button>
+        </div>
+    </div>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="hero-container section-container">
+                <div class="hero-content reveal-up">
+                    <div class="hero-badge">
+                        <span class="pulse-dot"></span> Available for work
+                    </div>
+                    <h1 class="hero-title">
+                        Building Digital <br>
+                        <span class="gradient-text">Experiences</span> & <span class="gradient-text-alt">AI</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        Hi, I'm <strong>Chanan Artamma</strong>. A Frontend & AI Developer specializing in modern web aesthetics, intelligent systems, and seamless user experiences.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#projects" class="btn btn-primary">
+                            View Projects <i class="ri-arrow-right-line"></i>
+                        </a>
+                        <a href="#contact" class="btn btn-secondary">
+                            Contact Me
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-visual reveal-up" style="transition-delay: 200ms;">
+                    <div class="avatar-container">
+                        <div class="avatar-glow"></div>
+                        <img src="Foto Profile/Profile.jpg" alt="Chanan Artamma" class="avatar-img">
+                        <div class="floating-badge top-right">
+                            <i class="ri-code-s-slash-line"></i>
+                        </div>
+                        <div class="floating-badge bottom-left">
+                            <i class="ri-brain-line"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about" id="about">
+            <div class="section-container">
+                <div class="section-header reveal-up">
+                    <h2 class="section-title">About Me</h2>
+                    <p class="section-desc">Bridging the gap between design and data.</p>
+                </div>
+                <div class="about-grid bento-grid reveal-up">
+                    <div class="bento-card col-span-2">
+                        <i class="ri-focus-2-line bento-icon"></i>
+                        <h3>Vision & Mission</h3>
+                        <p>I focus on crafting intuitive, high-performance web applications that don't just look great but also solve real problems. With a background spanning UI/UX design, Machine Learning, and Frontend architecture, I bring a holistic perspective to every project.</p>
+                    </div>
+                    <div class="bento-card stat-card">
+                        <h3 class="stat-number">8+</h3>
+                        <p class="stat-label">Projects Completed</p>
+                    </div>
+                    <div class="bento-card stat-card">
+                        <h3 class="stat-number">100%</h3>
+                        <p class="stat-label">Commitment</p>
+                    </div>
+                    
+                    <!-- Education Card -->
+                    <div class="bento-card col-span-4">
+                        <div class="education-header">
+                            <i class="ri-graduation-cap-line bento-icon" style="margin-bottom: 0;"></i>
+                            <div class="education-meta">
+                                <span class="education-date">Sep 2022 — Jul 2026</span>
+                                <span class="education-gpa">GPA: 3.62</span>
+                            </div>
+                        </div>
+                        <h3 class="education-uni">Universitas Amikom Yogyakarta</h3>
+                        <h4 class="education-degree">Bachelor of Informatics</h4>
+                        <p>Currently pursuing a comprehensive degree with a strong focus on software engineering, artificial intelligence, and cutting-edge web development. Actively bridging the gap between advanced theoretical concepts and scalable, real-world tech solutions through hands-on projects and continuous learning.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tech Stack Section -->
+        <section class="tech" id="tech">
+            <div class="section-container">
+                <div class="section-header reveal-up">
+                    <h2 class="section-title">Tech Stack</h2>
+                    <p class="section-desc">Tools I use to bring ideas to life.</p>
+                </div>
+                <div class="tech-grid reveal-up">
+                    <div class="tech-category glass-card">
+                        <h3>Frontend</h3>
+                        <div class="tech-items">
+                            <span class="tech-tag">HTML5/CSS3</span>
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">React / Next.js</span>
+                            <span class="tech-tag">Tailwind CSS</span>
+                            <span class="tech-tag">UI/UX Design</span>
+                        </div>
+                    </div>
+                    <div class="tech-category glass-card">
+                        <h3>AI & Data</h3>
+                        <div class="tech-items">
+                            <span class="tech-tag">Machine Learning</span>
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Power BI</span>
+                            <span class="tech-tag">Data Visualization</span>
+                        </div>
+                    </div>
+                    <div class="tech-category glass-card">
+                        <h3>Backend & Tools</h3>
+                        <div class="tech-items">
+                            <span class="tech-tag">.NET</span>
+                            <span class="tech-tag">Git & GitHub</span>
+                            <span class="tech-tag">Vercel</span>
+                            <span class="tech-tag">APIs</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section (Auto-generated by JS) -->
+        <section class="projects" id="projects">
+            <div class="section-container">
+                <div class="section-header reveal-up">
+                    <h2 class="section-title">Featured Work</h2>
+                    <p class="section-desc">Selected projects highlighting my journey.</p>
+                </div>
+                <div class="projects-bento-grid" id="projects-container">
+                    <!-- Cards will be injected here via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- GitHub / Stats Section -->
+        <section class="github-stats" id="stats">
+            <div class="section-container">
+                <div class="glass-card flex-center text-center reveal-up p-10">
+                    <i class="ri-github-fill text-6xl mb-4 text-white"></i>
+                    <h2 class="text-3xl font-bold mb-2">Open Source Driven</h2>
+                    <p class="text-gray mb-6 max-w-lg mx-auto">Explore my repositories and contributions on GitHub to see my coding standards and latest experiments.</p>
+                    <a href="https://github.com/Chanan1" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                        View GitHub Profile
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact" id="contact">
+            <div class="section-container">
+                <div class="contact-card glass-card reveal-up">
+                    <div class="contact-content">
+                        <h2 class="section-title text-left mb-2">Let's build something amazing together.</h2>
+                        <p class="section-desc text-left mb-8">Currently open for new opportunities and collaborations.</p>
+                        
+                        <div class="social-links" id="social-container">
+                            <!-- Social links will be injected here via JS -->
+                        </div>
+                    </div>
+                    <div class="contact-visual">
+                        <div class="abstract-shape"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="section-container footer-content">
+            <p class="copyright">&copy; <span id="year"></span> Chanan Artamma. All rights reserved.</p>
+            <a href="#home" class="scroll-top" aria-label="Scroll to top">
+                <i class="ri-arrow-up-line"></i>
+            </a>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="close-lightbox"><i class="ri-close-line"></i></button>
+        <div class="lightbox-content">
+            <button class="lightbox-nav prev" id="lightbox-prev"><i class="ri-arrow-left-s-line"></i></button>
+            <img src="" alt="Gallery Image" class="lightbox-img" id="lightbox-img">
+            <button class="lightbox-nav next" id="lightbox-next"><i class="ri-arrow-right-s-line"></i></button>
+        </div>
+        <div class="lightbox-counter" id="lightbox-counter">1 / 1</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

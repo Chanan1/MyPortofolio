@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chanan — Data Scientist & ML Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;900&family=JetBrains+Mono:wght@300;400;500&family=Syne:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #020b12;
+    --bg2: #071522;
+    --bg3: #0a1f32;
+    --cyan: #00e5ff;
+    --cyan-dim: #00e5ff55;
+    --green: #00ff9d;
+    --green-dim: #00ff9d33;
+    --text: #c8e6f5;
+    --text-muted: #4a7a9b;
+    --border: #0d3a5c;
+    --border-glow: #00e5ff44;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 10px; height: 10px;
+    background: var(--cyan);
+    border-radius: 50%;
+    position: fixed; pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s;
+    box-shadow: 0 0 12px var(--cyan), 0 0 24px var(--cyan-dim);
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid var(--cyan-dim);
+    border-radius: 50%;
+    position: fixed; pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.15s, width 0.2s, height 0.2s;
+  }
+
+  /* Scanline overlay */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background: repeating-linear-gradient(
+      0deg, transparent, transparent 2px, rgba(0,0,0,0.04) 2px, rgba(0,0,0,0.04) 4px
+    );
+    pointer-events: none; z-index: 1000;
+  }
+
+  /* Canvas */
+  #neural-bg {
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0; opacity: 0.4;
+  }
+
+  /* Navbar */
+  nav {
+    position: fixed; top: 0; width: 100%;
+    padding: 1.2rem 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+    z-index: 500;
+    border-bottom: 1px solid var(--border);
+    background: rgba(2,11,18,0.85);
+    backdrop-filter: blur(12px);
+  }
+  .nav-logo {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.1rem; font-weight: 900;
+    color: var(--cyan);
+    letter-spacing: 0.3em;
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--text-muted); text-decoration: none;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; left: 0; bottom: -4px;
+    height: 1px; width: 0; background: var(--cyan);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--cyan); }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* Hero */
+  #hero {
+    position: relative; z-index: 1;
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 0 3rem;
+  }
+  .hero-inner { max-width: 780px; }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--cyan); border: 1px solid var(--cyan-dim);
+    padding: 0.4rem 1rem; margin-bottom: 2rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--cyan);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100%{ box-shadow: 0 0 0 0 var(--cyan-dim); }
+    50%{ box-shadow: 0 0 0 6px transparent; }
+  }
+  h1.hero-name {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: 0.05em;
+    color: #fff;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  h1.hero-name span { color: var(--cyan); }
+  .hero-sub {
+    margin-top: 1.2rem;
+    font-size: 0.9rem; color: var(--text-muted);
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+  .type-wrap {
+    margin-top: 1rem;
+    font-family: 'Orbitron', monospace;
+    font-size: 1rem; color: var(--green);
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+  #typed::after {
+    content: '|';
+    animation: blink 0.8s step-end infinite;
+    color: var(--cyan);
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+  .hero-btns {
+    margin-top: 2.5rem; display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+  .btn {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase;
+    padding: 0.85rem 2rem; text-decoration: none;
+    transition: all 0.25s; cursor: none;
+  }
+  .btn-primary {
+    background: var(--cyan); color: var(--bg);
+    font-weight: 700;
+  }
+  .btn-primary:hover { background: #fff; }
+  .btn-outline {
+    border: 1px solid var(--cyan-dim); color: var(--cyan);
+  }
+  .btn-outline:hover {
+    border-color: var(--cyan); background: var(--cyan-dim);
+  }
+  .hero-stats {
+    margin-top: 4rem; display: flex; gap: 3rem;
+    animation: fadeUp 0.6s 0.5s ease both;
+  }
+  .stat-num {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.8rem; font-weight: 900; color: #fff;
+  }
+  .stat-num span { color: var(--cyan); }
+  .stat-label {
+    font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--text-muted); margin-top: 0.2rem;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Sections */
+  section {
+    position: relative; z-index: 1;
+    padding: 7rem 3rem;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .sec-label {
+    font-size: 0.6rem; letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--cyan); margin-bottom: 0.5rem;
+  }
+  .sec-title {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 900; color: #fff;
+    margin-bottom: 3rem;
+    letter-spacing: 0.04em;
+  }
+  .sec-divider {
+    display: block; width: 60px; height: 2px;
+    background: var(--cyan); margin-bottom: 3rem;
+  }
+
+  /* About */
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+    align-items: start;
+  }
+  .about-text { font-size: 0.85rem; line-height: 2; color: var(--text-muted); }
+  .about-text p { margin-bottom: 1rem; }
+  .about-text strong { color: var(--cyan); font-weight: 500; }
+  .terminal-box {
+    background: var(--bg2); border: 1px solid var(--border);
+    padding: 1.5rem;
+    font-size: 0.75rem; line-height: 1.9;
+  }
+  .terminal-bar {
+    display: flex; gap: 6px; margin-bottom: 1rem;
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot-r { background: #ff5f57; }
+  .dot-y { background: #febc2e; }
+  .dot-g { background: #28c840; }
+  .t-prompt { color: var(--green); }
+  .t-cmd { color: #fff; }
+  .t-out { color: var(--text-muted); }
+  .t-val { color: var(--cyan); }
+
+  /* Skills */
+  .skills-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;
+  }
+  .skill-card {
+    background: var(--bg2); border: 1px solid var(--border);
+    padding: 1.5rem;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .skill-card:hover {
+    border-color: var(--cyan);
+    transform: translateY(-4px);
+  }
+  .skill-icon {
+    font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--cyan); margin-bottom: 0.8rem;
+  }
+  .skill-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem; font-weight: 700; color: #fff; margin-bottom: 0.8rem;
+  }
+  .skill-bar-wrap {
+    height: 2px; background: var(--border); position: relative;
+  }
+  .skill-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--cyan), var(--green));
+    position: relative;
+    transition: width 1.5s ease;
+  }
+  .skill-bar::after {
+    content: ''; position: absolute; right: 0; top: -3px;
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 8px var(--green);
+  }
+  .skill-pct {
+    font-size: 0.65rem; color: var(--text-muted); margin-top: 0.4rem;
+    text-align: right;
+  }
+
+  /* Projects */
+  .projects-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;
+  }
+  .project-card {
+    background: var(--bg2); border: 1px solid var(--border);
+    padding: 2rem; position: relative; overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 0%; height: 2px;
+    background: linear-gradient(90deg, var(--cyan), var(--green));
+    transition: width 0.4s ease;
+  }
+  .project-card:hover { border-color: var(--cyan-dim); transform: translateY(-4px); }
+  .project-card:hover::before { width: 100%; }
+  .proj-num {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.6rem; color: var(--cyan); letter-spacing: 0.2em;
+  }
+  .proj-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem; font-weight: 700; color: #fff;
+  }
+  .proj-desc {
+    font-size: 0.75rem; color: var(--text-muted); line-height: 1.8;
+  }
+  .proj-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto; }
+  .tag {
+    font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.3rem 0.7rem; border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+  .tag-hot { border-color: var(--cyan-dim); color: var(--cyan); }
+  .proj-links { display: flex; gap: 1rem; }
+  .proj-link {
+    font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--cyan); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .proj-link:hover { color: var(--green); }
+
+  /* Contact */
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  }
+  .contact-text { font-size: 0.85rem; color: var(--text-muted); line-height: 2; }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 1rem;
+    font-size: 0.75rem; color: var(--text-muted); text-decoration: none;
+    border: 1px solid var(--border); padding: 1rem 1.5rem;
+    transition: all 0.25s;
+  }
+  .contact-link:hover {
+    border-color: var(--cyan); color: var(--cyan);
+    background: var(--cyan-dim);
+  }
+  .contact-link-icon { color: var(--cyan); font-size: 0.6rem; letter-spacing: 0.2em; }
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-label {
+    font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .form-input {
+    background: var(--bg2); border: 1px solid var(--border);
+    color: var(--text); font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem; padding: 0.75rem 1rem; outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-input:focus { border-color: var(--cyan); }
+  textarea.form-input { resize: vertical; min-height: 100px; }
+  .form-btn {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase;
+    background: transparent; border: 1px solid var(--cyan);
+    color: var(--cyan); padding: 0.85rem;
+    cursor: none; transition: all 0.25s; margin-top: 0.5rem;
+  }
+  .form-btn:hover { background: var(--cyan); color: var(--bg); }
+
+  /* Footer */
+  footer {
+    position: relative; z-index: 1;
+    border-top: 1px solid var(--border);
+    padding: 2rem 3rem;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.65rem; color: var(--text-muted); letter-spacing: 0.1em;
+  }
+  footer span { color: var(--cyan); }
+
+  /* Scroll reveal */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.6s, transform 0.6s; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    #hero { padding: 0 1.5rem; }
+    section { padding: 5rem 1.5rem; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 2rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<canvas id="neural-bg"></canvas>
+
+<nav>
+  <a class="nav-logo" href="#">CHN_</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero" style="padding-top: 0; max-width: 100%;">
+  <div class="hero-inner">
+    <div class="hero-tag">Data Science & Machine Learning</div>
+    <h1 class="hero-name">CHANAN<br><span>DATASET.</span></h1>
+    <p class="hero-sub">// Turning raw data into intelligent systems</p>
+    <p class="type-wrap">&gt; <span id="typed"></span></p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#contact" class="btn btn-outline">Let's Connect</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">10<span>+</span></div>
+        <div class="stat-label">Projects</div>
+      </div>
+      <div>
+        <div class="stat-num">5<span>+</span></div>
+        <div class="stat-label">ML Models</div>
+      </div>
+      <div>
+        <div class="stat-num">3<span>+</span></div>
+        <div class="stat-label">Datasets</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="reveal">
+    <p class="sec-label">// 01. About</p>
+    <h2 class="sec-title">WHO I AM</h2>
+    <span class="sec-divider"></span>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>Saya adalah seorang <strong>Data Science & Machine Learning enthusiast</strong> yang passionate dalam mengubah data mentah menjadi insight yang berharga dan sistem yang cerdas.</p>
+        <p>Dengan background di <strong>pemrograman Python</strong> dan <strong>analisis data</strong>, saya senang membangun model prediktif, melakukan eksplorasi data, dan mengembangkan solusi berbasis AI untuk masalah nyata.</p>
+        <p>Saat ini fokus memperdalam <strong>Deep Learning</strong>, <strong>NLP</strong>, dan <strong>Computer Vision</strong> — terus bereksperimen dan belajar hal baru setiap hari.</p>
+      </div>
+      <div class="terminal-box reveal">
+        <div class="terminal-bar">
+          <span class="dot dot-r"></span>
+          <span class="dot dot-y"></span>
+          <span class="dot dot-g"></span>
+        </div>
+        <div><span class="t-prompt">chanan@ml:~$ </span><span class="t-cmd">cat profile.json</span></div>
+        <br>
+        <div><span class="t-out">{</span></div>
+        <div><span class="t-out">&nbsp;&nbsp;"name": </span><span class="t-val">"Chanan"</span><span class="t-out">,</span></div>
+        <div><span class="t-out">&nbsp;&nbsp;"role": </span><span class="t-val">"Data Scientist"</span><span class="t-out">,</span></div>
+        <div><span class="t-out">&nbsp;&nbsp;"location": </span><span class="t-val">"Indonesia"</span><span class="t-out">,</span></div>
+        <div><span class="t-out">&nbsp;&nbsp;"focus": [</span></div>
+        <div><span class="t-out">&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="t-val">"Machine Learning"</span><span class="t-out">,</span></div>
+        <div><span class="t-out">&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="t-val">"Deep Learning"</span><span class="t-out">,</span></div>
+        <div><span class="t-out">&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="t-val">"Data Visualization"</span></div>
+        <div><span class="t-out">&nbsp;&nbsp;],</span></div>
+        <div><span class="t-out">&nbsp;&nbsp;"status": </span><span class="t-val">"open_to_collaborate"</span></div>
+        <div><span class="t-out">}</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="background: var(--bg2); max-width: 100%; padding: 7rem 3rem;">
+  <div style="max-width: 1100px; margin: 0 auto;" class="reveal">
+    <p class="sec-label">// 02. Skills</p>
+    <h2 class="sec-title">TECH STACK</h2>
+    <span class="sec-divider"></span>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon">LANG</div>
+        <div class="skill-name">Python</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:0" data-width="92%"></div></div>
+        <div class="skill-pct">92%</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">ML</div>
+        <div class="skill-name">Scikit-learn</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:0" data-width="85%"></div></div>
+        <div class="skill-pct">85%</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">DL</div>
+        <div class="skill-name">TensorFlow / Keras</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:0" data-width="78%"></div></div>
+        <div class="skill-pct">78%</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">DL</div>
+        <div class="skill-name">PyTorch</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:0" data-width="70%"></div></div>
+        <div class="skill-pct">70%</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">VIZ</div>
+        <div class="skill-name">Pandas / NumPy</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:0" data-width="90%"></div></div>
+        <div class="skill-pct">90%</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">VIZ</div>
+        <div class="skill-name">Matplotlib / Seaborn</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:0" data-width="82%"></div></div>
+        <div class="skill-pct">82%</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">DB</div>
+        <div class="skill-name">SQL</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:0" data-width="75%"></div></div>
+        <div class="skill-pct">75%</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">TOOL</div>
+        <div class="skill-name">Git / GitHub</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:0" data-width="80%"></div></div>
+        <div class="skill-pct">80%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="reveal">
+    <p class="sec-label">// 03. Projects</p>
+    <h2 class="sec-title">FEATURED WORK</h2>
+    <span class="sec-divider"></span>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="proj-num">PROJECT_01</div>
+        <div class="proj-title">Predictive Analytics Dashboard</div>
+        <div class="proj-desc">Model prediksi berbasis regresi dan klasifikasi dengan visualisasi interaktif menggunakan Streamlit. Akurasi model mencapai 94%.</div>
+        <div class="proj-tags">
+          <span class="tag tag-hot">Python</span>
+          <span class="tag tag-hot">Scikit-learn</span>
+          <span class="tag">Streamlit</span>
+          <span class="tag">Pandas</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/Chanan1" class="proj-link">→ GitHub</a>
+          <a href="#" class="proj-link">→ Demo</a>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="proj-num">PROJECT_02</div>
+        <div class="proj-title">NLP Sentiment Classifier</div>
+        <div class="proj-desc">Sistem klasifikasi sentimen teks menggunakan LSTM dan BERT fine-tuning untuk analisis ulasan produk e-commerce Indonesia.</div>
+        <div class="proj-tags">
+          <span class="tag tag-hot">PyTorch</span>
+          <span class="tag tag-hot">BERT</span>
+          <span class="tag">NLTK</span>
+          <span class="tag">HuggingFace</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/Chanan1" class="proj-link">→ GitHub</a>
+          <a href="#" class="proj-link">→ Demo</a>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="proj-num">PROJECT_03</div>
+        <div class="proj-title">Computer Vision: Object Detection</div>
+        <div class="proj-desc">Implementasi YOLOv8 untuk deteksi objek real-time. Ditraining pada custom dataset dengan augmentasi data yang komprehensif.</div>
+        <div class="proj-tags">
+          <span class="tag tag-hot">YOLOv8</span>
+          <span class="tag tag-hot">OpenCV</span>
+          <span class="tag">TensorFlow</span>
+          <span class="tag">Python</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/Chanan1" class="proj-link">→ GitHub</a>
+          <a href="#" class="proj-link">→ Demo</a>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="proj-num">PROJECT_04</div>
+        <div class="proj-title">EDA: Indonesian Economic Data</div>
+        <div class="proj-desc">Exploratory Data Analysis mendalam pada dataset ekonomi Indonesia dengan visualisasi geospasial dan time-series analysis.</div>
+        <div class="proj-tags">
+          <span class="tag tag-hot">Pandas</span>
+          <span class="tag tag-hot">Plotly</span>
+          <span class="tag">Geopandas</span>
+          <span class="tag">Jupyter</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/Chanan1" class="proj-link">→ GitHub</a>
+          <a href="#" class="proj-link">→ Notebook</a>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="proj-num">PROJECT_05</div>
+        <div class="proj-title">Recommendation System</div>
+        <div class="proj-desc">Sistem rekomendasi collaborative filtering berbasis matrix factorization untuk platform konten digital.</div>
+        <div class="proj-tags">
+          <span class="tag tag-hot">Python</span>
+          <span class="tag tag-hot">Surprise</span>
+          <span class="tag">Flask</span>
+          <span class="tag">NumPy</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/Chanan1" class="proj-link">→ GitHub</a>
+          <a href="#" class="proj-link">→ Demo</a>
+        </div>
+      </div>
+      <div class="project-card" style="border-style: dashed; display:flex; align-items:center; justify-content:center; min-height:250px;">
+        <div style="text-align:center;">
+          <div style="font-family:'Orbitron',monospace; font-size:2rem; color:var(--border); margin-bottom:1rem;">+</div>
+          <div style="font-size:0.7rem; color:var(--text-muted); letter-spacing:0.2em;">MORE COMING SOON</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="background: var(--bg2); max-width:100%; padding: 7rem 3rem;">
+  <div style="max-width:1100px; margin:0 auto;" class="reveal">
+    <p class="sec-label">// 04. Contact</p>
+    <h2 class="sec-title">LET'S BUILD</h2>
+    <span class="sec-divider"></span>
+    <div class="contact-grid">
+      <div>
+        <div class="contact-text">
+          <p>Tertarik berkolaborasi dalam project Data Science atau ML? Punya dataset menarik yang ingin dieksplor? Atau sekedar ingin ngobrol tentang AI?</p>
+          <p style="margin-top:1rem">Saya selalu terbuka untuk diskusi, kolaborasi, dan peluang baru.</p>
+        </div>
+        <div class="contact-links">
+          <a href="https://github.com/Chanan1" class="contact-link">
+            <span class="contact-link-icon">GITHUB</span>
+            <span>github.com/Chanan1</span>
+          </a>
+          <a href="mailto:chanan@email.com" class="contact-link">
+            <span class="contact-link-icon">EMAIL</span>
+            <span>chanan@email.com</span>
+          </a>
+          <a href="#" class="contact-link">
+            <span class="contact-link-icon">LINKEDIN</span>
+            <span>linkedin.com/in/chanan</span>
+          </a>
+        </div>
+      </div>
+      <div class="contact-form">
+        <div class="form-group">
+          <label class="form-label">// Name</label>
+          <input type="text" class="form-input" placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">// Email</label>
+          <input type="email" class="form-input" placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">// Message</label>
+          <textarea class="form-input" placeholder="Hi Chanan, I'd love to collaborate on..."></textarea>
+        </div>
+        <button class="form-btn">SEND_MESSAGE()</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>CHANAN_</span>
+  <div>Built with <span>♥</span> · Data Science Portfolio · 2025</div>
+  <div>Made in <span>Indonesia</span></div>
+</footer>
+
+<script>
+/* Custom cursor */
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+  setTimeout(() => {
+    ring.style.left = e.clientX + 'px';
+    ring.style.top = e.clientY + 'px';
+  }, 80);
+});
+
+/* Neural network canvas */
+const canvas = document.getElementById('neural-bg');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+window.addEventListener('resize', () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+
+const nodes = [];
+const N = 60;
+for (let i = 0; i < N; i++) {
+  nodes.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    vx: (Math.random() - 0.5) * 0.4,
+    vy: (Math.random() - 0.5) * 0.4,
+    r: Math.random() * 2 + 1
+  });
+}
+
+function drawNeural() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  for (let i = 0; i < N; i++) {
+    const a = nodes[i];
+    a.x += a.vx; a.y += a.vy;
+    if (a.x < 0 || a.x > canvas.width) a.vx *= -1;
+    if (a.y < 0 || a.y > canvas.height) a.vy *= -1;
+    for (let j = i + 1; j < N; j++) {
+      const b = nodes[j];
+      const dx = a.x - b.x, dy = a.y - b.y;
+      const dist = Math.sqrt(dx*dx + dy*dy);
+      if (dist < 140) {
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.strokeStyle = `rgba(0, 229, 255, ${0.25 * (1 - dist/140)})`;
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+      }
+    }
+    ctx.beginPath();
+    ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(0,229,255,0.6)';
+    ctx.fill();
+  }
+  requestAnimationFrame(drawNeural);
+}
+drawNeural();
+
+/* Typing animation */
+const phrases = [
+  'Building ML Models...',
+  'Analyzing Data Patterns...',
+  'Training Neural Networks...',
+  'Visualizing Insights...',
+  'Deploying AI Solutions...'
+];
+let pi = 0, ci = 0, del = false;
+const el = document.getElementById('typed');
+function typeLoop() {
+  const phrase = phrases[pi];
+  if (!del) {
+    el.textContent = phrase.slice(0, ++ci);
+    if (ci === phrase.length) { del = true; setTimeout(typeLoop, 1800); return; }
+  } else {
+    el.textContent = phrase.slice(0, --ci);
+    if (ci === 0) { del = false; pi = (pi + 1) % phrases.length; }
+  }
+  setTimeout(typeLoop, del ? 40 : 65);
+}
+typeLoop();
+
+/* Scroll reveal */
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      e.target.querySelectorAll('.skill-bar').forEach(bar => {
+        bar.style.width = bar.dataset.width;
+      });
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(r => observer.observe(r));
+</script>
+</body>
+</html>
