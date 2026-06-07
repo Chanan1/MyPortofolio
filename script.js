@@ -102,7 +102,60 @@ const projects = [
             { icon: "ri-github-fill", url: "https://github.com/Chanan1/Spotify-Power-BI/tree/main" }
         ],
         featured: false
+    },
+
+    {
+        title: "UangLee - Mobile App",
+        description: "Flutter-based mobile application for personal finance management.",
+        images: [
+            "Project/UangLee - MobileApps/Projek Overview.png",
+            "Project/UangLee - MobileApps/MockUp.png",
+            "Project/UangLee - MobileApps/Dompet.png",
+            "Project/UangLee - MobileApps/Anggaran.png",
+            "Project/UangLee - MobileApps/Impian.png",
+            "Project/UangLee - MobileApps/Tagihan.png",
+            "Project/UangLee - MobileApps/Investasi.png",
+            "Project/UangLee - MobileApps/Analisis.png"
+        ],
+        tags: ["Flutter", "Mobile App"],
+        links: [
+            { icon: "ri-github-fill", url: "https://github.com/Chanan1/UangLee--Mobile-apps" }
+        ],
+        featured: false
+    },
+
+    {
+        title: "Pams Chemical - Company Profile",
+        description: "Company profile website for Pams Chemical.",
+        images: [
+            "Project/Pams Chemical/Beranda.png",
+            "Project/Pams Chemical/Produk.png"
+        ],
+        tags: ["Web Development", "Company Profile"],
+        links: [
+            { icon: "ri-github-fill", url: "https://github.com/Chanan1/Pams-Chemical" },
+            { icon: "ri-external-link-line", url: "https://pams-chemical.vercel.app/" }
+        ],
+        featured: false
+    },
+
+    {
+        title: "Smart Agriculture Dashboard - Odoo",
+        description: "Dashboard for managing and visualizing agricultural data in Odoo.",
+        images: [
+            "Project/Agriculture - Odoo/Projek Overview.png",
+            "Project/Agriculture - Odoo/Dashboard.png",
+            "Project/Agriculture - Odoo/Crop Cycle.png",
+            "Project/Agriculture - Odoo/Admin.png",
+            "Project/Agriculture - Odoo/Reminder.png"
+        ],
+        tags: ["Dashboard", "Odoo"],
+        links: [
+            { icon: "ri-github-fill", url: "https://github.com/Chanan1/Smart-Agriculture---Odoo" }
+        ],
+        featured: false
     }
+
 ];
 
 // Contact Data extracted from 'Contact/Contact.txt'
